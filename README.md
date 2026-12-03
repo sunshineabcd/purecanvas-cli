@@ -1,4 +1,4 @@
-# purecanvas CLI (v1.2.0)
+# purecanvas CLI (v1.3.0)
 
 PureCanvas 的独立命令行工具（**仅二进制发布，仓库不含应用源码**）：
 
@@ -18,10 +18,19 @@ brew install purecanvas
 ### 方式二：直装（免 Homebrew）
 
 ```bash
-curl -fsSL https://github.com/sunshineabcd/purecanvas-cli/raw/v1.2.0/purecanvas-cli-1.2.0.zip -o /tmp/purecanvas-cli.zip && mkdir -p ~/.local ~/.local/bin && ditto -x -k /tmp/purecanvas-cli.zip ~/.local && ln -sf ~/.local/purecanvas-cli-1.2.0/purecanvas ~/.local/bin/purecanvas
+curl -fsSL https://github.com/sunshineabcd/purecanvas-cli/raw/v1.3.0/purecanvas-cli-1.3.0.zip -o /tmp/purecanvas-cli.zip && mkdir -p ~/.local ~/.local/bin && ditto -x -k /tmp/purecanvas-cli.zip ~/.local && ln -sf ~/.local/purecanvas-cli-1.3.0/purecanvas ~/.local/bin/purecanvas
 ```
 
 **要求**：macOS 14+ 与完整 Xcode（原生编译快拍 `preview-shot` 与流程驱动采集需要 `xcrun` / `xcodebuild`）。
+
+## v1.3.0 变更（从 1.2.x 升级请注意默认行为变严）
+
+- **智能套壳**：`new --frame auto`（以及内嵌 MCP ≥ 1.3.0 的 `new_project`）按设备大类、屏幕比例、机型档、中性配色选真机壳（此前按字母序取第一个匹配）；缺几何边车的壳会告警且不被 auto 选中。
+- **模拟器释放**：采集结束只释放 purecanvas 自己拉起的模拟器，本来开着的不动；`capture shutdown` 不带参数不再关闭全部，`--all` 才全关。
+- **黑屏不当成功**：截图近黑时缺省报错（shot 的 `allowBlack: true` 或 `--allow-black` 才保留）；`lint` 新增 `black-screenshot`、`verify` 新增 `black-frame`。
+- **系统弹窗**：截图前有系统弹窗就报错并列出按钮文案，任何语言的按钮都能在流程里按文案点到；确要连弹窗一起拍给该 shot 加 `allowAlert: true`。
+- **新增**：`--battery-state`（缺省 `discharging`）、`capture locale backup|set|restore` 与 `run --device-language`（采集后自动还原）、流程里 `launch.injectDemoArgs: false` / `--no-demo-args`。
+- **修复**：会话模式下含 `wait` 的流程必然失败；iPhone Duo 展开姿态不带 `--posture` 时截到黑屏；一次性回放失败给出 runner 原文。
 
 ## 快速开始
 
@@ -58,8 +67,8 @@ curl -fsSL https://github.com/sunshineabcd/purecanvas-cli/raw/v1.2.0/purecanvas-
 ## 校验下载包
 
 ```bash
-shasum -a 256 purecanvas-cli-1.2.0.zip
-# 4b2adb264b78f426bbc5437278aa7d2d6502a21bd0b1dbe2e8f624ccc36585f4
+shasum -a 256 purecanvas-cli-1.3.0.zip
+# 41a968eb0acb6c4a30bddc8c078fe4298d21887055c4ef52141039ddf43f51f5
 ```
 
 ## 说明
