@@ -7,7 +7,7 @@ PureCanvas 独立命令行工具，与 PureCanvas App 的版本号保持一致�
 ### Homebrew（推荐）
 
 ```bash
-brew install sunshineabcd/tap/purecanvas
+brew trust --formula sunshineabcd/tap/purecanvas && brew install sunshineabcd/tap/purecanvas
 ```
 
 ### 直装
